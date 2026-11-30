@@ -3,7 +3,7 @@
 CLI for the mdowl markdown notes app.
 
 ```bash
-npx mdowl find
+npx @mdowlapp/mdowl find
 ```
 
 `find` is a placeholder. It prints `Searching notes...`.
@@ -26,18 +26,25 @@ npm link
 mdowl find
 ```
 
-`npm link` also runs `prepare`, so a fresh link rebuilds `dist/`. Remove the link later with `npm unlink -g mdowl`.
+`npm link` also runs `prepare`, so a fresh link rebuilds `dist/`. Remove the link later with `npm unlink -g @mdowlapp/mdowl`.
 
-`npx mdowl` always resolves the package from the npm registry. It uses this folder only after the package is published. To exercise the packed bin the way `npx` will, without publishing:
+`npx @mdowlapp/mdowl` resolves the package from the npm registry. To exercise the packed bin the way `npx` will, without publishing:
 
 ```bash
 npm pack
-npm exec --package=./mdowl-0.0.1.tgz -- mdowl find
+npm exec --package=./mdowlapp-mdowl-0.0.1.tgz -- mdowl find
+```
+
+After a global install the command is still `mdowl`, because `bin` is independent of the package name:
+
+```bash
+npm install -g @mdowlapp/mdowl
+mdowl find
 ```
 
 ## Publish to npm
 
-The package name is `mdowl`. Check that it is still free, then publish `0.0.1` to reserve it.
+The package name is `@mdowlapp/mdowl`. npm blocks the unscoped name `mdowl` as too similar to `meow` and `growl`. The scope belongs to the `mdowlapp` npm account.
 
 1. Create an npm account at <https://www.npmjs.com/signup> if you do not have one.
 2. Log in from this directory:
@@ -50,7 +57,7 @@ The package name is `mdowl`. Check that it is still free, then publish `0.0.1` t
 3. Confirm the name is still available (`npm view` should 404):
 
    ```bash
-   npm view mdowl
+   npm view @mdowlapp/mdowl
    ```
 
 4. Publish. `prepublish` lifecycle runs `prepare`, which builds `dist/` before the tarball is uploaded. `files` includes only `dist`, so `src/` stays out of the package.
@@ -62,15 +69,15 @@ The package name is `mdowl`. Check that it is still free, then publish `0.0.1` t
 5. In another directory, run:
 
    ```bash
-   npx mdowl find
+   npx @mdowlapp/mdowl find
    ```
 
    Expected output: `Searching notes...`.
 
-Unscoped packages are public by default. `--access public` makes that explicit. Publishing is permanent for the version: `0.0.1` cannot be published again. Later releases need a higher version in `package.json`.
+Scoped packages are private unless you pass `--access public`. Publishing is permanent for the version: `0.0.1` cannot be published again. Later releases need a higher version in `package.json`.
 
 To pull a version off the registry within 72 hours (the name stays reserved):
 
 ```bash
-npm unpublish mdowl@0.0.1
+npm unpublish @mdowlapp/mdowl@0.0.1
 ```

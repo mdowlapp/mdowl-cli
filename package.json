@@ -1,5 +1,5 @@
 {
-  "name": "mdowl",
+  "name": "@mdowlapp/mdowl",
   "version": "0.0.1",
   "description": "CLI for mdowl, a markdown notes app",
   "license": "MIT",
