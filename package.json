@@ -1,0 +1,24 @@
+{
+  "name": "mdowl",
+  "version": "0.0.1",
+  "description": "CLI for mdowl, a markdown notes app",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mdowl": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
