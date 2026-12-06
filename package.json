@@ -1,7 +1,7 @@
 {
   "name": "@mdowlapp/mdowl",
-  "version": "0.0.1",
-  "description": "CLI for mdowl, a markdown notes app",
+  "version": "0.0.2",
+  "description": "Agent-agnostic CLI for Markdown notes, skills, prompts, and your knowledge base.",
   "license": "MIT",
   "type": "module",
   "bin": {
